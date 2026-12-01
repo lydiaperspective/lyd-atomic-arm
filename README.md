@@ -4,7 +4,7 @@ Experimental Fedora Atomic image for ARM64 single-board computers, initially tar
 
 The goal is a minimal living-room appliance with Plasma Bigscreen and FCast Receiver, borrowing the HTPC service model from [Lyd KDE Atomic](https://github.com/lydiaperspective/lyd-kde-atomic) without workstation extras such as Samba/NFS sharing, printing, virtualization, gaming, or desktop productivity applications.
 
-> **Hardware note:** Raspberry Pi Zero 2 W has 512 MiB RAM. Plasma Bigscreen plus a media receiver is an ambitious fit and is not expected to be a smooth experience. This project is experimental until a real device boots and memory, video decode, Wi-Fi, Bluetooth, HDMI and suspend/resume have been tested. A lightweight kiosk session may be a better fallback if Bigscreen proves too heavy.
+> **Hardware note:** Raspberry Pi Zero 2 W has 512 MiB RAM. Plasma Bigscreen plus a media receiver is an ambitious fit and is not expected to be a smooth experience. This project is experimental until a real device boots and memory, software video playback, Wi-Fi, Bluetooth, HDMI and suspend/resume have been tested. Fedora does not currently support hardware-accelerated media decode on the Zero 2 W. A lightweight kiosk session may be a better fallback if Bigscreen proves too heavy.
 
 ## Target
 
