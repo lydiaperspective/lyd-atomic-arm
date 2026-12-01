@@ -19,7 +19,7 @@ The goal is a minimal living-room appliance with Plasma Bigscreen and FCast Rece
 
 ## Status
 
-This repository is a starting point. The image is not yet validated on physical Raspberry Pi Zero 2 W hardware. In particular, the Fedora ARM boot chain, Plasma Bigscreen package availability, hardware video decoding, and FCast Receiver's ARM64 availability must be verified before calling an image bootable or production-ready.
+Fedora lists the Zero 2 W as supported, and FCast Receiver publishes an aarch64 build. However, this custom bootc image is not yet validated on physical hardware. Raspberry Pi boot provisioning, Plasma Bigscreen package availability, and actual playback performance still need testing. Fedora documents hardware-accelerated media decode as unsupported on the Zero 2 W.
 
 ## Build direction
 
