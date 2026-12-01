@@ -48,4 +48,3 @@ jobs:
           cosign_public_key: ${{ secrets.COSIGN_PUBLIC_KEY }}
           push: true
           maximize_build_space: true
-          build_opts: --platform linux/arm64
