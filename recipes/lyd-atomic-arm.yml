@@ -1,6 +1,8 @@
 ---
 name: lyd-atomic-arm
 description: Experimental minimal Fedora bootc ARM64 living-room image for Raspberry Pi Zero 2 W.
+platforms:
+  - linux/arm64
 base-image: quay.io/fedora/fedora-bootc
 image-version: "45"
 modules:
@@ -24,6 +26,7 @@ modules:
         - iw
         - rfkill
         - linux-firmware
+        - bcm2835-firmware
         - kernel-core
         - kernel-modules
         - bluez
@@ -33,8 +36,7 @@ modules:
         - pipewire-pulseaudio
         - wireplumber
         - mesa-dri-drivers
-        - mesa-va-drivers
-        - libva-utils
+        - v4l-utils
         - ffmpeg-free
         - flatpak
         - curl
