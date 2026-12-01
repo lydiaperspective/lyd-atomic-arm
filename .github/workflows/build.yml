@@ -48,3 +48,4 @@ jobs:
           cosign_public_key: ${{ secrets.COSIGN_PUBLIC_KEY }}
           push: true
           maximize_build_space: true
+          build_opts: ${{ (secrets.COSIGN_PRIVATE_KEY != '' && secrets.COSIGN_PUBLIC_KEY != '') && '' || '--no-sign' }}
