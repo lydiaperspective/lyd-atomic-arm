@@ -1,0 +1,60 @@
+---
+name: lyd-atomic-arm
+description: Experimental minimal Fedora bootc ARM64 living-room image for Raspberry Pi Zero 2 W.
+base-image: quay.io/fedora/fedora-bootc
+image-version: "45"
+modules:
+  - type: dnf
+    repos:
+      nonfree: rpmfusion
+    install:
+      packages:
+        - plasma-bigscreen
+        - plasma-bigscreen-wayland
+        - plasma-workspace
+        - plasma-workspace-wayland
+        - plasma-nm
+        - plasma-pa
+        - sddm
+        - sddm-breeze
+        - NetworkManager
+        - NetworkManager-wifi
+        - wpa_supplicant
+        - wireless-regdb
+        - iw
+        - rfkill
+        - linux-firmware
+        - kernel-core
+        - kernel-modules
+        - bluez
+        - bluez-tools
+        - pipewire
+        - pipewire-alsa
+        - pipewire-pulseaudio
+        - wireplumber
+        - mesa-dri-drivers
+        - mesa-va-drivers
+        - libva-utils
+        - ffmpeg-free
+        - flatpak
+        - curl
+        - jq
+        - btrfs-progs
+        - dbus-tools
+        - xorg-x11-server-Xwayland
+  - type: default-flatpaks
+    configurations:
+      - scope: system
+        notify: false
+        repo:
+          name: flathub
+          title: Flathub
+          url: https://flathub.org/repo/flathub.flatpakrepo
+        install:
+          - org.fcast.Receiver
+  - type: systemd
+    system:
+      enabled:
+        - NetworkManager.service
+        - bluetooth.service
+        - sddm.service
