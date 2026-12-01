@@ -27,7 +27,7 @@ Test on a physical Zero 2 W before publishing a usable release:
 
 1. Confirm the Fedora ARM64 kernel and Pi Zero 2 W device-tree/firmware combination.
 2. Confirm HDMI output, Wi-Fi, Bluetooth, and audio.
-3. Confirm VideoCore hardware decode is actually used by the media pipeline.
+3. Validate software video playback and CPU load; Fedora currently documents hardware-accelerated media decode as unsupported on the Zero 2 W.
 4. Measure idle and playback memory use. 512 MiB is a severe constraint for a modern Plasma session.
 5. Confirm FCast Receiver is available and functional on aarch64.
 6. Verify bootc update and rollback on the provisioned disk image.
