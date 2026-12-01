@@ -1,0 +1,51 @@
+name: Build Lyd Atomic ARM
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate recipe YAML
+        run: |
+          python3 -m pip install --user pyyaml
+          python3 - <<'PY'
+          from pathlib import Path
+          import yaml
+          for path in Path("recipes").glob("*.yml"):
+              with path.open(encoding="utf-8") as stream:
+                  yaml.safe_load(stream)
+              print(f"YAML OK: {path}")
+          PY
+
+  build:
+    if: github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and publish ARM64 image
+        uses: blue-build/github-action@v1
+        with:
+          recipe: recipes/lyd-atomic-arm.yml
+          registry: ghcr.io
+          registry_namespace: lydiaperspective
+          registry_token: ${{ secrets.GITHUB_TOKEN }}
+          registry_username: ${{ github.actor }}
+          cosign_private_key: ${{ secrets.COSIGN_PRIVATE_KEY }}
+          cosign_public_key: ${{ secrets.COSIGN_PUBLIC_KEY }}
+          push: true
+          maximize_build_space: true
+          build_opts: --platform linux/arm64
